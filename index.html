@@ -2654,8 +2654,12 @@
             setHeaderCollapsed(true);
         });
         btnReopenHeader.addEventListener('click', function() {
-            setHeaderCollapsed(false);
-        });
+			setHeaderCollapsed(false);
+			if (window.innerWidth > 1024) {
+				analysisPanel.classList.remove('open');
+				setMeasureMode(false);
+			}
+		});
         btnMobileReopenTitle.addEventListener('click', function() {
             setHeaderCollapsed(false);
         });
